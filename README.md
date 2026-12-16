@@ -1,24 +1,24 @@
-[![Language grade: C/C++](https://img.shields.io/lgtm/grade/cpp/g/QuestioWo/buddhabrot.svg?logo=lgtm&logoWidth=18)](https://lgtm.com/projects/g/QuestioWo/buddhabrot/context:cpp) [![Sponsor](https://img.shields.io/badge/sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/QuestioWo) [![Renders on Zenodo](https://img.shields.io/badge/renders-10.5281%2Fzenodo.25174615-1682D4?logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25174615) [![Anti-buddhabrots on Zenodo](https://img.shields.io/badge/anti--buddhabrots-10.5281%2Fzenodo.25177965-1682D4?logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25177965)
+[![Renders on Zenodo](https://img.shields.io/badge/renders-10.5281%2Fzenodo.25174615-1682D4?logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25174615) [![Anti-buddhabrots on Zenodo](https://img.shields.io/badge/anti--buddhabrots-10.5281%2Fzenodo.25177965-1682D4?logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25177965)
 
 ## Renders
-Render produced for 2001 x 2001 pixels at 2500 iterations :
+The Mandelbrot set's buddhabrot at 48973 × 48973 pixels (2.4 gigapixels), 400 samples per pixel and 200000 iterations, shown at 1000 px:
 
-![Buddhabrot](https://github.com/QuestioWo/buddhabrot/blob/main/assets/2001x2500.png?raw=true)
+![Buddhabrot](https://github.com/QuestioWo/buddhabrot/blob/main/assets/renders/mandelbrot_48973_nebula.png?raw=true)
 
-The command that can be used for getting this result is `./build/buddhabrot -w 2001 -i 2500 -v -0.75,0,3.5 -s 2001x2500 -c 128,0,255`, which takes well under a second on a current GPU. (`-v -0.75,0,3.5` is the classic framing these images were made with; see [The view](#the-view) for why the default is now wider.)
+This look comes from `./build/buddhabrot -w 48973 -r 1,10 -S 20 -i 200000 -m 50000 -n -R -p nebula -s mandelbrot_48973`, in about 70 minutes on an RTX 5070. A small one, `./build/buddhabrot -w 1001 -i 1000 -n -p nebula -s smoke`, takes about a second.
 
-This program also supports [anti-buddhabrot](https://en.wikipedia.org/wiki/Buddhabrot#Nuances) rendering. The below image is using the same 2001x2500 pixels and iterations :
+This program also supports [anti-buddhabrot](https://en.wikipedia.org/wiki/Buddhabrot#Nuances) rendering: the orbits of the points that do not escape. The Mandelbrot set's, at the same size, with 256 samples per pixel and 5000 iterations:
 
-![Anti-buddhabrot](https://github.com/QuestioWo/buddhabrot/blob/main/assets/2001x2500anti.png?raw=true)
+![Anti-buddhabrot](https://github.com/QuestioWo/buddhabrot/blob/main/assets/renders/mandelbrot_anti_48973_nebula.png?raw=true)
 
-The command that can be used for getting this result is `./build/buddhabrot -w 2001 -i 2500 -v -0.75,0,3.5 -s 2001x2500anti -a -c 128,0,255`.
+This look comes from `./build/buddhabrot -w 48973 -r 1,10 -S 16 -i 5000 -a -m 50000 -n -R -p nebula -s mandelbrot_anti_48973`, in about 75 minutes. The full-size 16-bit tiffs of both, and their raw counts, are on Zenodo (see below).
 
 Beyond the mandelbrot, any iteration can be rendered the same way -- burning ship, tricorn, multibrots, julia sets, or a formula of your own given on the command line. See [Formulas](#formulas).
 
-Larger renders, previewed here at 1000 px from 16-bit tiffs of 5000² (two at full 45000² and 48973²), at 9216 samples per pixel and 200000 iterations, or 16384 samples and 5000 iterations for the julia sets. The nebulabrots of the mandelbrot family use `-N hue` (`hue-level` for the burning ship), and the julia palettes colour only the slow band, `-U 3 -T 30,99.5,1.2`. See [Colouring](#colouring) and [Output format](#output-format):
+Larger renders, previewed here at 1000 px from 16-bit tiffs of 5000² (one at full 45000²), at 9216 samples per pixel and 200000 iterations, or 16384 samples and 5000 iterations for the julia sets. The nebulabrots of the mandelbrot family use `-N hue` (`hue-level` for the burning ship), and the julia palettes colour only the slow band, `-U 3 -T 30,99.5,1.2`. See [Colouring](#colouring) and [Output format](#output-format):
 
 <table>
-<tr><td align="center"><img src="https://github.com/QuestioWo/buddhabrot/blob/main/assets/renders/mandelbrot_48973_nebula.png?raw=true" width="240"><br><sub>mandelbrot, 48973², nebula</sub></td><td align="center"><img src="https://github.com/QuestioWo/buddhabrot/blob/main/assets/renders/mandelbrot_05000_bands_rgb.png?raw=true" width="240"><br><sub>mandelbrot, nebulabrot rgb, hue</sub></td><td align="center"><img src="https://github.com/QuestioWo/buddhabrot/blob/main/assets/renders/burningship_05000_bands_rgb.png?raw=true" width="240"><br><sub>burning ship, rgb, hue-level</sub></td><td align="center"><img src="https://github.com/QuestioWo/buddhabrot/blob/main/assets/renders/tricorn_05000_bands_cmy.png?raw=true" width="240"><br><sub>tricorn, nebulabrot cmy, hue</sub></td></tr>
+<tr><td align="center"><img src="https://github.com/QuestioWo/buddhabrot/blob/main/assets/renders/julia_rabbit_05000_nebula.png?raw=true" width="240"><br><sub>julia rabbit, nebula</sub></td><td align="center"><img src="https://github.com/QuestioWo/buddhabrot/blob/main/assets/renders/mandelbrot_05000_bands_rgb.png?raw=true" width="240"><br><sub>mandelbrot, nebulabrot rgb, hue</sub></td><td align="center"><img src="https://github.com/QuestioWo/buddhabrot/blob/main/assets/renders/burningship_05000_bands_rgb.png?raw=true" width="240"><br><sub>burning ship, rgb, hue-level</sub></td><td align="center"><img src="https://github.com/QuestioWo/buddhabrot/blob/main/assets/renders/tricorn_05000_bands_cmy.png?raw=true" width="240"><br><sub>tricorn, nebulabrot cmy, hue</sub></td></tr>
 <tr><td align="center"><img src="https://github.com/QuestioWo/buddhabrot/blob/main/assets/renders/multibrot5_05000_inferno.png?raw=true" width="240"><br><sub>multibrot 5, inferno</sub></td><td align="center"><img src="https://github.com/QuestioWo/buddhabrot/blob/main/assets/renders/celtic_05000_ice.png?raw=true" width="240"><br><sub>celtic, ice</sub></td><td align="center"><img src="https://github.com/QuestioWo/buddhabrot/blob/main/assets/renders/julia_spiral_45000_heat.png?raw=true" width="240"><br><sub>julia -0.8+0.156i, 45000², heat, slow band</sub></td><td align="center"><img src="https://github.com/QuestioWo/buddhabrot/blob/main/assets/renders/julia_dendrite_05000_heat.png?raw=true" width="240"><br><sub>julia dendrite, heat, slow band</sub></td></tr>
 </table>
 
