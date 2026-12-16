@@ -16,3 +16,5 @@ run*.*
 
 # Final
 !.gitignore
+# README previews of the tiff renders (see "Output format")
+!assets/renders/*.png
