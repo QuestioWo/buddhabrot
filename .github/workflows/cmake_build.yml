@@ -11,17 +11,26 @@ env:
 
 jobs:
   build:
-    runs-on: pachyderm/opencv:latest
+    runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v5
+
+    # PoCL is an OpenCL runtime for the CPU, so the renderer runs without a GPU.
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y cmake opencl-headers ocl-icd-opencl-dev zlib1g-dev pocl-opencl-icd
 
     - name: Configure CMake
-      run: |
-        mkdir -p build && cd build
-        cmake ..
+      run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }}
 
     - name: Build
+      run: cmake --build build --config ${{ env.BUILD_TYPE }}
+
+    - name: Smoke render
       run: |
-        mkdir -p build && cd build
-        cmake --build . --config {{env.BUILD_TYPE}}
+        ./build/buddhabrot -g list
+        ./build/buddhabrot -w 201 -i 200 -n -s smoke -p nebula -B rgb -F png
+        test -s smoke_nebula.png
+        test -s smoke_bands_rgb.png
