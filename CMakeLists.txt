@@ -83,6 +83,10 @@ else ()
 	target_compile_definitions( ${PROJECT_NAME} PRIVATE DOUBLE_SUPPORT_AVAILABLE=false )
 endif (OPENCL_DOUBLE_PRECISION)
 
+# The program uses the OpenCL 1.2 API. Without this, current headers assume
+# 3.0 and flag 1.2 calls such as clCreateCommandQueue as deprecated.
+target_compile_definitions( ${PROJECT_NAME} PRIVATE CL_TARGET_OPENCL_VERSION=120 )
+
 target_include_directories(${PROJECT_NAME} PRIVATE
 	${OPENGL_INCLUDE_DIRS}
 	${GLUT_INCLUDE_DIRS}
